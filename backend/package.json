@@ -21,7 +21,7 @@
     "express-validator": "^7.2.1",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.3",
-    "mongodb": "^7.10.0",
+    "mongodb": "^6.22.0",
     "mongoose": "^8.24.13",
     "nodemailer": "^6.10.0",
     "nodemon": "^3.1.14"
