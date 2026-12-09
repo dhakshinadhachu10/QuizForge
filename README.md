@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # QuizForge — Enterprise Full-Stack Online Quiz & Assessment System
 
 QuizForge is a production-grade, end-to-end full-stack online assessment management system built using Node.js, Express.js, MongoDB, Mongoose, Session Authentication (`express-session` with `connect-mongo`), Nodemailer, and Vanilla JavaScript with Bootstrap 5.
@@ -199,3 +200,6 @@ The server will start listening at: `http://localhost:5000`
 3. **Server-Side Authority**: Frontend scores, timer values, user IDs, and correct answers are never trusted. All calculations occur strictly on the backend.
 4. **Data Sanitization**: The endpoint sending questions to students (`POST /api/attempts/start/:quizId`) explicitly removes `correctAnswer` from response payloads to prevent browser inspection leaks.
 5. **Duplicate Prevention**: Prevents double submissions or multiple completed attempts unless admin permissions reset them.
+=======
+# QuizForge
+>>>>>>> a4570f6ae0feecf75788a8fe8f6e7fa45750b52c
