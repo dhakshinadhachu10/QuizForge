@@ -1,7 +1,8 @@
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
-const MongoStore = require('connect-mongo');
+const MongoStoreModule = require('connect-mongo');
+const MongoStore = MongoStoreModule.default || MongoStoreModule;
 const cors = require('cors');
 const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
@@ -51,21 +52,24 @@ app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
 // Session Configuration with MongoStore
 const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/quizforge';
+
 app.use(
   session({
     secret: process.env.SESSION_SECRET || 'quizforge_secret_key_fallback_2026',
     resave: false,
     saveUninitialized: false,
+
     store: MongoStore.create({
       mongoUrl: mongoUri,
       collectionName: 'sessions',
-      ttl: 24 * 60 * 60, // 1 day
+      ttl: 24 * 60 * 60,
     }),
+
     cookie: {
       httpOnly: true,
-      maxAge: 24 * 60 * 60 * 1000, // 24 hours
+      maxAge: 24 * 60 * 60 * 1000,
       sameSite: 'lax',
-      secure: false, // Set to true if running over HTTPS
+      secure: process.env.NODE_ENV === 'production',
     },
   })
 );
