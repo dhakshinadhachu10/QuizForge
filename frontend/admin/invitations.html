@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Send Invitations - QuizForge Admin</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-custom text-white">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="/admin/dashboard.html">Quiz<span>Forge</span> <small class="fs-6 opacity-75 ms-2">Admin Portal</small></a>
+      <div class="d-flex align-items-center gap-3">
+        <span id="admin-user-name" class="fw-semibold small text-white">Administrator</span>
+        <button id="btn-logout" class="btn btn-outline-light btn-sm rounded-pill px-3">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <nav class="nav flex-column">
+        <a class="nav-link" href="/admin/dashboard.html">Dashboard</a>
+        <a class="nav-link" href="/admin/students.html">Students</a>
+        <a class="nav-link" href="/admin/quizzes.html">Quizzes</a>
+        <a class="nav-link" href="/admin/questions.html">Question Bank</a>
+        <a class="nav-link active" href="/admin/invitations.html">Send Invitations</a>
+        <a class="nav-link" href="/admin/results.html">Results Analytics</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h3 class="fw-bold m-0">Send Email Invitations</h3>
+          <p class="text-muted small m-0">Assign students to a published quiz and send invitation emails to their inbox.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <h5 class="fw-bold mb-3">1. Select Published Quiz</h5>
+            
+            <div class="mb-4">
+              <label for="inv-select-quiz" class="form-label font-semibold small text-muted">Quiz Title</label>
+              <select id="inv-select-quiz" class="form-select">
+                <option value="">-- Select Published Quiz --</option>
+              </select>
+            </div>
+
+            <div id="quiz-info-box" class="alert alert-light border d-none">
+              <h6 id="info-quiz-title" class="fw-bold text-dark mb-1"></h6>
+              <p id="info-quiz-desc" class="small text-muted mb-2"></p>
+              <div class="d-flex gap-3 small text-dark fw-semibold">
+                <span>Duration: <span id="info-quiz-duration">0</span> Mins</span>
+                <span>Marks: <span id="info-quiz-marks">0</span></span>
+              </div>
+            </div>
+
+            <hr class="my-4">
+            <h6 class="fw-bold mb-2">Add Student Manually (Name + Email)</h6>
+            <p class="small text-muted mb-3">Use this when the student is not in the list. The invitation will be sent to this email.</p>
+            <div id="manual-error" class="alert alert-danger d-none py-2 small"></div>
+            <div class="mb-2">
+              <label for="manual-student-name" class="form-label small text-muted mb-1">Student Name</label>
+              <input type="text" id="manual-student-name" class="form-control" placeholder="e.g. Rahul Kumar">
+            </div>
+            <div class="mb-3">
+              <label for="manual-student-email" class="form-label small text-muted mb-1">Student Email</label>
+              <input type="email" id="manual-student-email" class="form-control" placeholder="student@example.com">
+            </div>
+            <button type="button" id="btn-add-manual" class="btn btn-outline-primary btn-sm">+ Add Recipient</button>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h5 class="fw-bold m-0">2. Select Recipients</h5>
+              <div>
+                <button type="button" id="btn-select-all" class="btn btn-sm btn-outline-secondary">Select All</button>
+                <button type="button" id="btn-deselect-all" class="btn btn-sm btn-outline-secondary">Deselect All</button>
+              </div>
+            </div>
+
+            <div id="students-checklist" class="list-group max-height-350 overflow-auto border rounded-3 p-2 mb-3" style="max-height: 320px;">
+              <div class="text-center py-4 text-muted">Please select a published quiz to load assigned students.</div>
+            </div>
+
+            <div class="mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="fw-semibold m-0 small text-muted">Manually Added Recipients</h6>
+                <span id="manual-count" class="badge bg-light text-dark border">0</span>
+              </div>
+              <div id="manual-recipients-list" class="list-group border rounded-3" style="max-height: 180px; overflow:auto;">
+                <div class="list-group-item text-muted small py-3 text-center" id="manual-empty">No manual recipients added.</div>
+              </div>
+            </div>
+
+            <div id="invite-feedback" class="alert d-none py-2 small" role="alert"></div>
+
+            <button id="btn-send-invitations" class="btn btn-primary-custom w-100 py-2 fs-6" disabled>
+              Send Email Invitations
+            </button>
+            <p class="small text-muted mt-2 mb-0">Note: To deliver real emails, configure EMAIL_SERVICE/EMAIL_USER/EMAIL_PASSWORD in <code>backend/.env</code> (Gmail needs an App Password) and restart the backend.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/admin/js/adminInvitations.js"></script>
+</body>
+</html>

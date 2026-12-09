@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz in Progress — QuizForge</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+  <link rel="stylesheet" href="/css/student.css">
+</head>
+<body class="bg-light">
+  <!-- Sticky Quiz Header -->
+  <header class="quiz-header">
+    <div>
+      <h4 id="quiz-header-title" class="fw-bold m-0 text-dark">Loading Quiz...</h4>
+      <span class="small text-muted" id="quiz-header-marks">Total Marks: --</span>
+    </div>
+
+    <div class="d-flex align-items-center gap-3">
+      <div id="timer-display" class="timer-badge">
+        <span>⏱️</span> <span id="timer-text">00:00</span>
+      </div>
+      <button id="btn-submit-top" class="btn btn-success fw-bold px-4 rounded-pill">Submit Quiz</button>
+    </div>
+  </header>
+
+  <!-- Quiz Layout -->
+  <div class="quiz-layout">
+    <!-- Left Column: Question Card -->
+    <div>
+      <div class="question-card shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="badge bg-primary fs-6" id="question-number-badge">Question 1 of --</span>
+          <span class="text-muted small fw-semibold" id="question-marks-badge">Marks: 1</span>
+        </div>
+
+        <h4 id="question-text" class="fw-bold text-dark mb-4 py-2">Loading question prompt...</h4>
+
+        <!-- Options Container -->
+        <div id="options-container" class="mb-4">
+          <!-- Dynamic 4 Options -->
+        </div>
+
+        <!-- Navigation Buttons -->
+        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+          <button id="btn-prev" class="btn btn-outline-secondary px-4">← Previous</button>
+          <div>
+            <button id="btn-next" class="btn btn-primary-custom px-4">Next →</button>
+            <button id="btn-submit-bottom" class="btn btn-success px-4 d-none">Submit Quiz</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Question Palette Navigator -->
+    <div>
+      <div class="palette-card">
+        <h6 class="fw-bold text-dark mb-2">Question Palette</h6>
+        <div class="d-flex gap-3 small text-muted mb-3">
+          <span><span class="d-inline-block rounded bg-success me-1" style="width:12px;height:12px;"></span> Answered</span>
+          <span><span class="d-inline-block rounded bg-light border me-1" style="width:12px;height:12px;"></span> Unanswered</span>
+        </div>
+
+        <div id="palette-grid" class="palette-grid">
+          <!-- Palette buttons 1..N -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/utils.js"></script>
+  <script src="/student/js/studentQuiz.js"></script>
+</body>
+</html>
