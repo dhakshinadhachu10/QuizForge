@@ -12,7 +12,7 @@
   "dependencies": {
     "bcrypt": "^6.0.0",
     "bcryptjs": "^3.0.3",
-    "connect-mongo": "^5.1.0",
+    "connect-mongo": "^6.0.0",
     "cors": "^2.8.6",
     "dotenv": "^16.6.1",
     "express": "^4.22.3",
@@ -21,9 +21,9 @@
     "express-validator": "^7.2.1",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.3",
-    "mongodb": "^6.22.0",
-    "mongoose": "^8.24.13",
-    "nodemailer": "^6.10.0",
-    "nodemon": "^3.1.14"
+    "mongodb": "^7.10.0",
+    "mongoose": "^9.13.3",
+    "nodemailer": "^10.6.5",
+    "nodemon": "^3.1.11"
   }
 }
