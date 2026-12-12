@@ -1,4 +1,4 @@
-﻿const API_BASE = '/api';
+﻿const API_BASE = 'https://quizforge-yxcx.onrender.com/api';
 
 /**
  * Common API request handler
